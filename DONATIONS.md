@@ -24,3 +24,35 @@ Venmo: https://help.venmo.com/cs/articles/receiving-donations-faq-vhel180
 
 ## Analytics
 Existing opt-in consent remains authoritative. donate_link_click, donation_zelle_copy_click and donation_venmo_click measure intent, not completed donations. GA4 page views can identify visits to donate.html. No new backend integration or payment success tracking.
+
+## Manual Zelle acknowledgment template
+
+Subject: ThinkEat Foundation — Charitable contribution acknowledgment
+
+Dear [donor name],
+
+Thank you for supporting ThinkEat Foundation and its mission to reduce household food waste.
+
+Organization: ThinkEat Foundation
+EIN: 42-4430436
+Donor: [donor name]
+Contribution date: [verified transaction date]
+Monetary contribution: [gross amount in USD]
+Payment method: Zelle
+Acknowledgment ID: [TE-YYYY-NNNN]
+
+ThinkEat Foundation acknowledges receipt of this monetary contribution. No goods or services were provided in exchange for this contribution. Your gift is tax-deductible to the extent permitted by law.
+
+Please retain this acknowledgment for your tax records.
+
+ThinkEat Foundation
+https://thinkeat.org
+hello@thinkeat.org
+
+Use only for verified, completed direct gifts with no goods or services in exchange. Confirm the Foundation's eligible status before issuing. Do not store populated acknowledgments in this repository.
+
+## Regression tests
+
+Run `node --test tests/donation.test.cjs` from the repository root. Tests exercise the actual donation.js against a mock DOM using Node's URL implementation. They use synthetic payment destinations only and do not initiate payments. Full browser layout, real QR scans, consent behavior in the browser, and provider payment/receipt tests remain launch checks.
+
+Before publication, also review GA4 enhanced measurement settings: automatic outbound link events can collect destination URLs independently of our custom events. Confirm no donor information or payment references enter analytics.

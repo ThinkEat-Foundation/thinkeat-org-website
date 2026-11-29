@@ -20,6 +20,12 @@
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid transparent;border-radius:999px;background:var(--green);color:white;text-decoration:none;font-weight:750;cursor:pointer;font:inherit;font-weight:750}.button:hover{background:var(--green-dark)}.button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green-dark);outline-offset:4px}
     .trust{text-align:center;padding:20px;margin:24px 0 48px;background:var(--green-soft);border-radius:18px;color:var(--green-dark)}.trust p{margin:4px 0}.section-heading{text-align:center;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.035em;margin:0 0 18px}
     .support{margin-bottom:40px}.support .cards{margin:0}.faq{background:var(--surface);border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}.faq details{border-top:1px solid var(--line);padding:15px 0}.faq details:last-child{padding-bottom:0}.faq summary{cursor:pointer;font-weight:750}.faq p{color:var(--muted);margin:10px 0 0}.closing{text-align:center;color:var(--muted);margin:30px 0 0}.site-links a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+    .payment-details{display:grid;justify-items:center;gap:12px;width:100%}
+    .payment-details .recipient{margin:0}
+    .payment-details .button{max-width:100%;white-space:normal;text-align:center}
+    .payment-details [role=status]:empty{display:none}
+    .payment-details .qr{background:white;padding:8px;border-radius:8px}
+    .payment-card .receipt-note{font-size:.94rem}
     [hidden]{display:none!important}
     @media(max-width:700px){.payment-grid{grid-template-columns:1fr}.hero{margin-bottom:24px}.trust{margin-bottom:34px}}
   </style>
@@ -38,35 +44,35 @@
       <span class="eyebrow">Support our mission</span>
       <h1 id="donation-heading">Help us build a future with less food waste.</h1>
       <p class="lede">Your generosity helps us keep ThinkEat free and develop practical tools that make better use of food accessible to everyone.</p>
-      <p>Every contribution makes a difference. Donations are entirely voluntary.</p>
+      <p>Donations are entirely voluntary. You do not need a ThinkEat account to give.</p>
     </section>
     <section class="payment-grid" aria-label="Donation methods">
       <article class="payment-card" id="zelle-card">
         <h2 class="provider-zelle">Zelle®</h2>
         <strong>Donate from your bank</strong>
         <p>Use Zelle through a participating bank to send a donation in an amount you choose.</p>
-        <p class="pending" id="zelle-pending">Zelle donations are not available yet.</p>
-        <div id="zelle-active" hidden>
+        <p class="pending" id="zelle-pending">Coming soon — Zelle donations are not yet enabled.</p>
+        <div class="payment-details" id="zelle-active" hidden>
           <img class="qr" id="zelle-qr" alt="ThinkEat Foundation Zelle payment QR code" hidden>
           <p class="recipient" id="zelle-recipient"></p>
           <button type="button" class="button" id="zelle-copy" hidden>Copy Zelle recipient</button>
           <p id="zelle-copy-status" role="status" aria-live="polite"></p>
           <p>Before sending, verify the displayed recipient name is <strong id="zelle-name"></strong>. Add “Donation” as the memo if your bank supports it.</p>
         </div>
-        <p class="receipt">Tax receipt available upon request</p>
+        <p class="receipt receipt-note">Tax receipt available upon request</p>
       </article>
       <article class="payment-card" id="venmo-card">
         <h2 class="provider-venmo">Venmo</h2>
         <strong>Donate with Venmo</strong>
-        <p>Give through our verified Venmo Charity Profile when available.</p>
-        <p class="pending" id="venmo-pending">Venmo donations are not available yet.</p>
-        <div id="venmo-active" hidden>
+        <p>Give through our Venmo Charity Profile once it is verified and enabled.</p>
+        <p class="pending" id="venmo-pending">Coming soon — Venmo donations are not yet enabled.</p>
+        <div class="payment-details" id="venmo-active" hidden>
           <img class="qr" id="venmo-qr" alt="ThinkEat Foundation Venmo Charity Profile QR code" hidden>
           <p class="recipient" id="venmo-handle"></p>
           <a class="button" id="venmo-link" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Venmo</a>
           <p>Confirm the profile belongs to ThinkEat Foundation before donating.</p>
         </div>
-        <p class="receipt">Automatic donation receipt by email via Venmo Charity</p>
+        <p class="receipt receipt-note">Automatic receipt by email via Venmo Charity</p>
       </article>
     </section>
     <section class="trust" aria-label="Charitable status">

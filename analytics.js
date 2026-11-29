@@ -109,7 +109,7 @@
     panel.innerHTML =
       '<div class="te-consent__content">' +
         '<strong>Optional website analytics</strong>' +
-        '<p>We use Google Analytics to understand website visits and interest in the ThinkEat app. ' +
+        '<p>We use Google Analytics to understand website visits and interest in the ThinkEat app and charitable mission. ' +
         'No analytics data is sent to Google unless you allow it. You can change your choice later. ' +
         '<a href="privacy.html">Privacy policy</a>.</p>' +
       '</div>' +
@@ -159,12 +159,27 @@
     var anchor = event.target && event.target.closest
       ? event.target.closest("a[href]")
       : null;
-    if (!anchor) return;
+    if (!anchor) {
+      var copy = event.target && event.target.closest
+        ? event.target.closest("#zelle-copy")
+        : null;
+      if (copy) window.gtag("event", "donation_zelle_copy_click", { transport_type: "beacon" });
+      return;
+    }
 
     var destination;
     try {
       destination = new URL(anchor.href, window.location.href);
     } catch (error) {
+      return;
+    }
+    // Donation engagement only: never transmit donor or payment details.
+    if (destination.origin === window.location.origin && /\/donate\.html$/.test(destination.pathname)) {
+      window.gtag("event", "donate_link_click", { transport_type: "beacon" });
+      return;
+    }
+    if (anchor.id === "venmo-link") {
+      window.gtag("event", "donation_venmo_click", { transport_type: "beacon" });
       return;
     }
     var eventName = null;

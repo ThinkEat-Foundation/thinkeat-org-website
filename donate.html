@@ -26,6 +26,12 @@
     .payment-details [role=status]:empty{display:none}
     .payment-details .qr{background:white;padding:8px;border-radius:8px}
     .payment-card .receipt-note{font-size:.94rem}
+    .suggested-gifts{text-align:center;max-width:660px;margin:0 auto 30px}
+    .suggested-gifts h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.25;letter-spacing:-.035em;margin:0 0 8px}
+    .suggested-gifts p{margin:0;color:var(--muted)}
+    .gift-amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:18px 0 12px;padding:0}
+    .gift-amounts li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 8px;color:var(--green-dark);font-size:clamp(1.3rem,4vw,1.75rem);font-weight:800;line-height:1.2;box-shadow:0 6px 18px rgba(36,70,49,.04)}
+    @media(max-width:420px){.gift-amounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
     [hidden]{display:none!important}
     @media(max-width:700px){.payment-grid{grid-template-columns:1fr}.hero{margin-bottom:24px}.trust{margin-bottom:34px}}
   </style>
@@ -47,6 +53,17 @@
       <p>Donations are entirely voluntary. You do not need a ThinkEat account to give.</p>
     </section>
     <p id="donation-preview" class="trust" role="status" style="margin:0 0 24px">Donation page preview — monetary donations are not yet open. Please do not send payments until a payment method is enabled here.</p>
+    <section class="suggested-gifts" aria-labelledby="suggested-amounts">
+      <h2 id="suggested-amounts">Every contribution makes a difference.</h2>
+      <p>Choose an amount that feels right for you.</p>
+      <ul class="gift-amounts" aria-label="Suggested donation amounts in US dollars">
+        <li>$5</li>
+        <li>$10</li>
+        <li>$25</li>
+        <li>$50</li>
+      </ul>
+      <p>Or give any amount of your choice.</p>
+    </section>
     <section class="payment-grid" aria-label="Donation methods">
       <article class="payment-card" id="zelle-card">
         <h2 class="provider-zelle">Zelle®</h2>

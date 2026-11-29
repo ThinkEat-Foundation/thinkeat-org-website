@@ -47,4 +47,8 @@
     byId("venmo-active").hidden = false;
     byId("venmo-pending").hidden = true;
   }
+  if (!byId("zelle-active").hidden || !byId("venmo-active").hidden) {
+    var preview = byId("donation-preview");
+    if (preview) preview.hidden = true;
+  }
 }());

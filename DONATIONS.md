@@ -2,6 +2,9 @@
 
 The static donate.html page uses public donation-config.js and donation.js. No backend, payment credentials or donor records belong in this public repository.
 
+## Review-only publication
+The site may publish the inactive donation page for layout review with all payment fields blank, all enabled flags false and launchApproved false. The page must clearly state that donations are not yet open. This is not authorization to accept money or run a fundraising campaign.
+
 ## Before activating
 - Verify federal tax-exempt eligibility, applicable California charity registration and other solicitation requirements; obtain authorized Foundation approval.
 - Confirm the bank permits charitable receipts through Zelle for the Foundation account.
@@ -11,7 +14,7 @@ The static donate.html page uses public donation-config.js and donation.js. No b
 - Populate the public configuration for the approved channels. Set the channel enabled flag(s), then launchApproved to true only after review. Channels may be enabled independently.
 - Test at desktop and mobile widths, with analytics accepted and declined, and verify links, QR recipient, email request and accessibility.
 - Make a small authorized payment to each channel being enabled, verify the Foundation receives it, verify the actual Venmo receipt and manually issue a Zelle receipt. Review transfer/refund procedures. No payment should be initiated by engineering without approval.
-- Review the privacy disclosure and donation wording; merge and publish only after the above checks pass. If there is no approved channel, do not promote the page publicly.
+- Review the privacy disclosure and donation wording; activate payment destinations and promote fundraising only after the above checks pass.
 
 ## Zelle receipt workflow
 Verify the received transaction in the bank records. Record donor name and email if available, date, gross amount, channel, transaction reference, acknowledgment ID and sent date in a restricted financial ledger. Send an email acknowledgment stating ThinkEat Foundation, EIN 42-4430436, donor name, gift date, gross amount and that no goods or services were provided in exchange (only if true). Proactively acknowledge gifts of $250 or more if contact details are available. Respond promptly to receipt requests, including small gifts. Correct acknowledgments for refunds and avoid duplicates.

@@ -1,4 +1,4 @@
-/* Consent banner shown only until a visitor makes an analytics choice. */
+/* Website privacy preferences banner. */
 .te-consent {
   position: fixed;
   z-index: 9999;
@@ -24,7 +24,7 @@
 .te-consent__content strong { font-weight: 750; }
 .te-consent__content p { margin: 5px 0 0; font-size: 14px; line-height: 1.5; color: #45564b; }
 .te-consent a { color: #20583c; text-decoration: underline; }
-.te-consent__actions { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
+.te-consent__actions { display: flex; gap: 8px; align-items: center; flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
 .te-consent__actions button {
   cursor: pointer;
   min-height: 44px;

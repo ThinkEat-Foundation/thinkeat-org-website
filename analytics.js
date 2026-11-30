@@ -1,4 +1,4 @@
-/* ThinkEat GA4: basic opt-in consent. No Google requests before permission. */
+/* ThinkEat GA4 and Ads: US opt-out default, opt-in elsewhere. */
 (function () {
   "use strict";
 
@@ -8,14 +8,19 @@
     return;
   }
 
-  var consentKey = "thinkeat.analytics.consent.v1";
+  var consentKey = "thinkeat.website.consent.v2";
+  var legacyKey = "thinkeat.analytics.consent.v1";
+  var privacySignal = navigator.globalPrivacyControl === true;
+  var effectiveChoice = null;
   var analyticsStarted = false;
   var preferencesPanel = null;
 
   function readChoice() {
     try {
       var value = window.localStorage.getItem(consentKey);
-      return value === "allowed" || value === "declined" ? value : null;
+      if (value === "all" || value === "analytics" || value === "declined") return value;
+      var legacy = window.localStorage.getItem(legacyKey);
+      return legacy === "declined" ? "declined" : legacy === "allowed" ? "legacy-analytics" : null;
     } catch (error) {
       return null;
     }
@@ -24,32 +29,48 @@
   function rememberChoice(value) {
     try {
       window.localStorage.setItem(consentKey, value);
+      // Keep older cached versions from reviving broader consent after withdrawal.
+      window.localStorage.setItem(legacyKey, value === "declined" ? "declined" : "allowed");
     } catch (error) {
       // Allow the current page to work if the browser blocks storage.
     }
   }
 
-  // Queue a denied state before loading any Google script or sending data.
+  function consentState(choice) {
+    var analytics = choice === "all" || choice === "analytics" || choice === "legacy-analytics";
+    var ads = choice === "all" && !privacySignal;
+    return {
+      analytics_storage: analytics ? "granted" : "denied",
+      ad_storage: ads ? "granted" : "denied",
+      ad_user_data: ads ? "granted" : "denied",
+      ad_personalization: ads ? "granted" : "denied"
+    };
+  }
+
+  // Queue regional defaults and saved preferences before the Google tag loads.
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
   };
-  window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied"
-  });
+  effectiveChoice = readChoice();
+  window.gtag("consent", "default", consentState("declined"));
+  if (!privacySignal && effectiveChoice === null) {
+    var usDefault = consentState("all");
+    usDefault.region = ["US"];
+    window.gtag("consent", "default", usDefault);
+  }
+  if (effectiveChoice !== null) {
+    window.gtag("consent", "update", consentState(effectiveChoice));
+  }
+  window.gtag("set", "ads_data_redaction", true);
 
   function startAnalytics() {
     if (analyticsStarted) return;
     analyticsStarted = true;
-    window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("js", new Date());
     window.gtag("config", measurementId, {
       send_page_view: true,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
+      allow_google_signals: false
     });
 
     var tag = document.createElement("script");
@@ -63,7 +84,8 @@
     var names = document.cookie.split(";").map(function (part) {
       return part.trim().split("=")[0];
     }).filter(function (name) {
-      return name === "_ga" || name.indexOf("_ga_") === 0;
+      return name === "_ga" || name.indexOf("_ga_") === 0 ||
+        name.indexOf("_gcl_") === 0 || name === "_gac" || name.indexOf("_gac_") === 0;
     });
     var domains = ["", "; domain=" + window.location.hostname];
     if (window.location.hostname === "www.thinkeat.org" ||
@@ -86,18 +108,21 @@
   }
 
   function setChoice(choice) {
+    if (privacySignal && choice === "all") choice = "analytics";
+    var state = consentState(choice);
     rememberChoice(choice);
+    effectiveChoice = choice;
     hidePanel();
-    if (choice === "allowed") {
-      startAnalytics();
-    } else if (analyticsStarted) {
-      // Stop recording local events immediately while the page is reloading.
-      analyticsStarted = false;
-      // A full reload ensures the loaded GA tag stops executing after withdrawal.
-      window.gtag("consent", "update", { analytics_storage: "denied" });
+    window.gtag("consent", "update", state);
+    if (choice !== "all") {
       clearAnalyticsCookies();
-      window.location.reload();
+      if (analyticsStarted) {
+        analyticsStarted = false;
+        window.location.reload();
+        return;
+      }
     }
+    if (choice !== "declined") startAnalytics();
   }
 
   function showPanel() {
@@ -105,23 +130,30 @@
     var panel = document.createElement("section");
     panel.className = "te-consent";
     panel.setAttribute("role", "region");
-    panel.setAttribute("aria-label", "Optional website analytics");
+    panel.setAttribute("aria-label", "Website privacy preferences");
     panel.innerHTML =
       '<div class="te-consent__content">' +
-        '<strong>Optional website analytics</strong>' +
-        '<p>We use Google Analytics to understand website visits and interest in the ThinkEat app and charitable mission. ' +
-        'No analytics data is sent to Google unless you allow it. You can change your choice later. ' +
+        '<strong>Website analytics and advertising</strong>' +
+        '<p>We use Google Analytics and Google Ads to measure website use and advertising performance, and to support personalized advertising. ' +
+        'These technologies may be enabled by default for US visitors; elsewhere they require your choice. ' +
+        'You can opt out or change your preferences anytime. ' +
+        (privacySignal ? 'Your browser privacy signal disables advertising cookies and advertising data use. ' : '') +
         '<a href="privacy.html">Privacy policy</a>.</p>' +
       '</div>' +
       '<div class="te-consent__actions">' +
-        '<button type="button" class="te-consent__decline">Decline</button>' +
-        '<button type="button" class="te-consent__allow">Allow analytics</button>' +
+        '<button type="button" class="te-consent__decline">Decline all</button>' +
+        '<button type="button" class="te-consent__decline te-consent__analytics">Analytics only</button>' +
+        (privacySignal ? '' : '<button type="button" class="te-consent__allow">Accept all</button>') +
       '</div>';
     panel.querySelector(".te-consent__decline").addEventListener("click", function () {
       setChoice("declined");
     });
-    panel.querySelector(".te-consent__allow").addEventListener("click", function () {
-      setChoice("allowed");
+    panel.querySelector(".te-consent__analytics").addEventListener("click", function () {
+      setChoice("analytics");
+    });
+    var allow = panel.querySelector(".te-consent__allow");
+    if (allow) allow.addEventListener("click", function () {
+      setChoice("all");
     });
     document.body.appendChild(panel);
     preferencesPanel = panel;
@@ -133,7 +165,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "te-consent-preferences";
-    button.textContent = "Analytics preferences";
+    button.textContent = "Privacy preferences";
     button.addEventListener("click", showPanel);
     footer.appendChild(button);
   }
@@ -145,12 +177,14 @@
     document.head.appendChild(style);
     addPreferencesControl();
 
-    var choice = readChoice();
-    if (choice === "allowed") {
-      startAnalytics();
-    } else if (choice !== "declined") {
-      showPanel();
+    if (effectiveChoice === "declined") {
+      clearAnalyticsCookies();
+      return;
     }
+    // Google applies the regional defaults; explicit decline still blocks the tag.
+    // Outside the US, an undecided visitor can send limited cookieless signals.
+    if (!privacySignal || effectiveChoice !== null) startAnalytics();
+    if (effectiveChoice === null || effectiveChoice === "legacy-analytics") showPanel();
   }
 
   // Store link clicks measure outbound interest, not confirmed app installations.

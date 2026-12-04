@@ -45,11 +45,9 @@
   .app-page .getting-started {margin-top:12px;}
   .getting-started h2 {margin:0 0 12px;}
   .getting-started .platform-downloads {gap:12px;margin:0 0 8px;}
-  .getting-started .platform-card {display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:5px 14px;padding:14px 16px;align-items:center;justify-items:start;text-align:left;}
-  .getting-started .platform-card__heading {grid-column:1;font-size:1.05rem;}
-  .getting-started .platform-card__status {grid-column:1;font-size:.76rem;}
-  .getting-started .platform-card__button {grid-column:1;min-height:44px;padding:8px 10px;font-size:.9rem;}
-  .getting-started .platform-card__qr-link {grid-column:2;grid-row:1 / span 3;width:112px;justify-self:center;}
+  .getting-started .platform-card {display:grid;grid-template-columns:112px minmax(0,1fr);gap:5px 14px;padding:14px 16px;align-items:center;justify-items:start;text-align:left;}
+  .getting-started .platform-card__button {grid-column:2;grid-row:1;min-height:44px;padding:8px 10px;font-size:.9rem;}
+  .getting-started .platform-card__qr-link {grid-column:1;grid-row:1;width:min(112px,100%);justify-self:center;}
   .getting-started .platform-card__qr {border:0;image-rendering:pixelated;}
   .getting-started .platform-card__description {grid-column:1 / -1;font-size:.8rem;max-width:none;}
   .getting-started .app-trust {margin:8px 0 16px;}
@@ -66,9 +64,9 @@
   @media(max-width:760px){
     .getting-started .platform-downloads {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
     .getting-started .platform-card {grid-template-columns:minmax(0,1fr);padding:12px 8px;gap:6px;justify-items:center;text-align:center;}
-    .getting-started .platform-card__qr-link,.getting-started .platform-card__description {display:none;}
-    .getting-started .platform-card__button {min-height:46px;font-size:.85rem;}
-    .getting-started .platform-card__heading {font-size:1rem;}
+    .getting-started .platform-card__qr-link {grid-column:1;grid-row:1;width:min(112px,100%);}
+    .getting-started .platform-card__description {display:none;}
+    .getting-started .platform-card__button {grid-column:1;grid-row:2;min-height:46px;font-size:.85rem;}
   }
   @media(max-width:540px){
     .getting-started .steps {grid-template-columns:1fr;gap:8px;}
@@ -102,21 +100,17 @@
     <h2 id="getting-started-heading">Get Started with ThinkEat</h2>
     <div id="download-options" class="platform-downloads" aria-label="ThinkEat app download options">
       <div class="platform-card platform-card--ios">
-        <h3 class="platform-card__heading">iPhone / iOS</h3>
-        <span class="platform-card__status">Free on the App Store</span>
-        <a class="platform-card__button" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank">Download free for iOS</a>
         <a class="platform-card__qr-link" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for iPhone in the Apple App Store">
           <img class="platform-card__qr" src="assets/thinkeat-ios-app-store-qr.svg" width="112" height="112" loading="lazy" alt="iOS QR code linking directly to ThinkEat on the Apple App Store">
         </a>
+        <a class="platform-card__button" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank">Download free for iOS</a>
         <p class="platform-card__description">Scan with your iPhone camera.</p>
       </div>
       <div id="android" class="platform-card platform-card--android">
-        <h3 class="platform-card__heading">Android</h3>
-        <span class="platform-card__status">Free on Google Play</span>
-        <a class="platform-card__button" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">Download free for Android</a>
         <a class="platform-card__qr-link" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for Android on Google Play">
           <img class="platform-card__qr" src="assets/thinkeat-android-google-play-qr.svg" width="112" height="112" loading="lazy" alt="Android QR code linking directly to ThinkEat on Google Play">
         </a>
+        <a class="platform-card__button" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">Download free for Android</a>
         <p class="platform-card__description">Scan with your Android camera.</p>
       </div>
     </div>

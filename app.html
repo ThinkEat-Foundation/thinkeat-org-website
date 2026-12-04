@@ -48,6 +48,15 @@
     .app-hero .platform-card__qr-link,.app-hero .platform-card__description {display:none;}
   }
   @media(max-width:340px){.app-hero .platform-downloads{grid-template-columns:1fr;}}
+  .getting-started {padding:clamp(18px,3vw,30px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);}
+  .getting-started h2 {margin:0 0 8px;line-height:1.25;}
+  .getting-started > p {margin:0 0 18px;color:var(--muted);}
+  .getting-started .steps {list-style:none;counter-reset:app-step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0;}
+  .getting-started .steps li {counter-increment:app-step;position:relative;padding:16px 16px 16px 60px;border:1px solid var(--line);background:var(--green-soft);border-radius:14px;min-width:0;}
+  .getting-started .steps li::before {content:counter(app-step);position:absolute;left:15px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-weight:800;}
+  .getting-started .steps h3 {margin:0 0 5px;font-size:1.05rem;line-height:1.35;}
+  .getting-started .steps p {margin:0;font-size:.95rem;}
+  @media(max-width:650px){.getting-started .steps{grid-template-columns:1fr;}}
 </style>
   <link rel="stylesheet" href="assets/platform-downloads.css" />
   <script src="analytics-config.js" defer></script>
@@ -86,6 +95,17 @@
     </div>
     <p class="app-trust">Available on iOS and Android. Developed by a nonprofit organization. <a href="about.html">Learn about our mission.</a></p>
   </div>
+
+  <section class="getting-started" aria-labelledby="getting-started-heading">
+    <h2 id="getting-started-heading">How to Get Started with ThinkEat</h2>
+    <p>Start with a few groceries and build your inventory as you go. You don't need to organize your entire kitchen at once.</p>
+    <ol class="steps">
+      <li><h3>Add your food</h3><p>Use camera-assisted entry or enter food manually. Start with a few items you want to use soon.</p></li>
+      <li><h3>Organize your inventory</h3><p>Record quantities, storage locations and expiration dates when known. Check your fridge, freezer and pantry inventory before shopping or planning meals.</p></li>
+      <li><h3>Decide what to cook</h3><p>Review food approaching its recorded expiration date and explore AI-assisted recipes using ingredients you already have.</p></li>
+      <li><h3>Track your food usage</h3><p>Update your inventory as you use food. Record what you consume, donate or discard, and review food-use patterns, spending and available environmental impact estimates.</p></li>
+    </ol>
+  </section>
 
   <section aria-labelledby="how-heading">
     <h2 id="how-heading">Organize your kitchen, save money and reduce food waste</h2>

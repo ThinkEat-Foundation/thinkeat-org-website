@@ -39,22 +39,47 @@
   .app-hero .lede {margin-bottom:18px;}
   .app-trust {font-size:.9rem;color:var(--muted);}
   .feature-illustration {max-height:190px;}
-  @media(max-width:620px){
-    .app-hero .platform-downloads {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;}
-    .app-hero .platform-card {padding:12px 8px;gap:8px;border-radius:14px;}
-    .app-hero .platform-card__heading {font-size:1rem;}
-    .app-hero .platform-card__status {font-size:.73rem;padding:3px 6px;}
-    .app-hero .platform-card__button {font-size:.86rem;min-height:48px;padding:8px;}
-    .app-hero .platform-card__qr-link,.app-hero .platform-card__description {display:none;}
+  /* Keep app downloads and onboarding together; shared homepage styles remain unchanged. */
+  .app-page .app-hero {padding-bottom:10px;}
+  .app-page section {margin-top:26px;}
+  .app-page .getting-started {margin-top:12px;}
+  .getting-started h2 {margin:0 0 12px;}
+  .getting-started .platform-downloads {gap:12px;margin:0 0 8px;}
+  .getting-started .platform-card {display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:5px 14px;padding:14px 16px;align-items:center;justify-items:start;text-align:left;}
+  .getting-started .platform-card__heading {grid-column:1;font-size:1.05rem;}
+  .getting-started .platform-card__status {grid-column:1;font-size:.76rem;}
+  .getting-started .platform-card__button {grid-column:1;min-height:44px;padding:8px 10px;font-size:.9rem;}
+  .getting-started .platform-card__qr-link {grid-column:2;grid-row:1 / span 3;width:112px;justify-self:center;}
+  .getting-started .platform-card__qr {border:0;image-rendering:pixelated;}
+  .getting-started .platform-card__description {grid-column:1 / -1;font-size:.8rem;max-width:none;}
+  .getting-started .app-trust {margin:8px 0 16px;}
+  .getting-started .steps-intro {margin:0 0 12px;}
+  .getting-started .steps {list-style:none;padding:0;margin:0;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));}
+  .getting-started .steps .feature {padding:16px;}
+  .getting-started .step-visual {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;}
+  .getting-started .step-icon {display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);flex:0 0 auto;}
+  .getting-started .step-icon svg {width:28px;height:28px;}
+  .getting-started .step-visual .feature-number {font-size:1.2rem;line-height:1;color:var(--green);letter-spacing:-.03em;}
+  .getting-started .steps h3 {font-size:1rem;line-height:1.35;margin:0 0 5px;}
+  .getting-started .steps p {margin:0;font-size:.92rem;line-height:1.5;}
+  @media(max-width:900px){.getting-started .steps {grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:760px){
+    .getting-started .platform-downloads {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .getting-started .platform-card {grid-template-columns:minmax(0,1fr);padding:12px 8px;gap:6px;justify-items:center;text-align:center;}
+    .getting-started .platform-card__qr-link,.getting-started .platform-card__description {display:none;}
+    .getting-started .platform-card__button {min-height:46px;font-size:.85rem;}
+    .getting-started .platform-card__heading {font-size:1rem;}
   }
-  @media(max-width:340px){.app-hero .platform-downloads{grid-template-columns:1fr;}}
-  /* The getting-started guide shares the existing feature grid and card styles. */
-  .getting-started .steps {list-style:none;padding:0;margin-bottom:0;}
-  .getting-started .step-visual {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;margin:0 0 14px;}
-  .getting-started .step-icon {display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--green-soft);color:var(--green-dark);flex:0 0 auto;}
-  .getting-started .step-icon svg {width:36px;height:36px;}
-  .getting-started .step-visual .feature-number {font-size:1.5rem;line-height:1;color:var(--green);letter-spacing:-.03em;}
-  @media(max-width:650px){.getting-started .step-visual{min-height:52px;margin-bottom:10px;}.getting-started .step-icon{width:52px;height:52px;border-radius:13px;}.getting-started .step-icon svg{width:29px;height:29px;}}
+  @media(max-width:540px){
+    .getting-started .steps {grid-template-columns:1fr;gap:8px;}
+    .getting-started .steps .feature {display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;padding:12px 14px;align-items:start;}
+    .getting-started .step-visual {grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:5px;margin:0;}
+    .getting-started .step-icon {width:40px;height:40px;}
+    .getting-started .step-icon svg {width:24px;height:24px;}
+    .getting-started .step-visual .feature-number {font-size:.8rem;}
+    .getting-started .steps h3,.getting-started .steps p {grid-column:2;}
+  }
+  @media(max-width:340px){.getting-started .platform-downloads{grid-template-columns:1fr;}}
 </style>
   <link rel="stylesheet" href="assets/platform-downloads.css" />
   <script src="analytics-config.js" defer></script>
@@ -71,32 +96,32 @@
     <h1>Free Food Inventory &amp; Food Waste Tracker App</h1>
     <p class="app-tagline">Save money. Waste less. Eat smarter.</p>
     <p class="lede">Track your fridge, freezer and pantry, see which foods are approaching their expiration dates, and discover recipes using ingredients you already have. Make the most of your groceries and reduce household food waste.</p>
+  </div>
+
+  <section class="getting-started" aria-labelledby="getting-started-heading">
+    <h2 id="getting-started-heading">Get Started with ThinkEat</h2>
     <div id="download-options" class="platform-downloads" aria-label="ThinkEat app download options">
       <div class="platform-card platform-card--ios">
         <h3 class="platform-card__heading">iPhone / iOS</h3>
         <span class="platform-card__status">Free on the App Store</span>
         <a class="platform-card__button" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank">Download free for iOS</a>
         <a class="platform-card__qr-link" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for iPhone in the Apple App Store">
-          <img class="platform-card__qr" src="assets/thinkeat-ios-app-store-qr.svg" width="176" height="176" loading="lazy" alt="iOS QR code linking directly to ThinkEat on the Apple App Store">
+          <img class="platform-card__qr" src="assets/thinkeat-ios-app-store-qr.svg" width="112" height="112" loading="lazy" alt="iOS QR code linking directly to ThinkEat on the Apple App Store">
         </a>
-        <p class="platform-card__description">Scan with your iPhone camera to open the App Store listing.</p>
+        <p class="platform-card__description">Scan with your iPhone camera.</p>
       </div>
       <div id="android" class="platform-card platform-card--android">
         <h3 class="platform-card__heading">Android</h3>
         <span class="platform-card__status">Free on Google Play</span>
         <a class="platform-card__button" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">Download free for Android</a>
         <a class="platform-card__qr-link" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for Android on Google Play">
-          <img class="platform-card__qr" src="assets/thinkeat-android-google-play-qr.svg" width="176" height="176" loading="lazy" alt="Android QR code linking directly to ThinkEat on Google Play">
+          <img class="platform-card__qr" src="assets/thinkeat-android-google-play-qr.svg" width="112" height="112" loading="lazy" alt="Android QR code linking directly to ThinkEat on Google Play">
         </a>
-        <p class="platform-card__description">Scan with your Android camera to open the Google Play listing.</p>
+        <p class="platform-card__description">Scan with your Android camera.</p>
       </div>
     </div>
     <p class="app-trust">Available on iOS and Android. Developed by a nonprofit organization. <a href="about.html">Learn about our mission.</a></p>
-  </div>
-
-  <section class="getting-started" aria-labelledby="getting-started-heading">
-    <h2 id="getting-started-heading">How to Get Started with ThinkEat</h2>
-    <p>Start with a few groceries and build your inventory as you go. You don't need to organize your entire kitchen at once.</p>
+    <p class="steps-intro">Start with a few groceries and build your inventory as you go. You don't need to organize your entire kitchen at once.</p>
     <ol class="app-features steps" role="list">
       <li class="feature"><div class="step-visual" aria-hidden="true"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="4"/></svg></span><span class="feature-number">01</span></div><h3>Add your food</h3><p>Add a few items using camera-assisted or manual entry.</p></li>
       <li class="feature"><div class="step-visual" aria-hidden="true"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M9 6v1M9 14v3M8 22v1M16 22v1"/></svg></span><span class="feature-number">02</span></div><h3>Organize your inventory</h3><p>Enter quantities, storage locations and expiration dates when known.</p></li>

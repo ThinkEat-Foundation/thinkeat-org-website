@@ -48,15 +48,8 @@
     .app-hero .platform-card__qr-link,.app-hero .platform-card__description {display:none;}
   }
   @media(max-width:340px){.app-hero .platform-downloads{grid-template-columns:1fr;}}
-  .getting-started {padding:clamp(18px,3vw,30px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);}
-  .getting-started h2 {margin:0 0 8px;line-height:1.25;}
-  .getting-started > p {margin:0 0 18px;color:var(--muted);}
-  .getting-started .steps {list-style:none;counter-reset:app-step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0;}
-  .getting-started .steps li {counter-increment:app-step;position:relative;padding:16px 16px 16px 60px;border:1px solid var(--line);background:var(--green-soft);border-radius:14px;min-width:0;}
-  .getting-started .steps li::before {content:counter(app-step);position:absolute;left:15px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-weight:800;}
-  .getting-started .steps h3 {margin:0 0 5px;font-size:1.05rem;line-height:1.35;}
-  .getting-started .steps p {margin:0;font-size:.95rem;}
-  @media(max-width:650px){.getting-started .steps{grid-template-columns:1fr;}}
+  /* The getting-started guide shares the existing feature grid and card styles. */
+  .getting-started .steps {list-style:none;padding:0;margin-bottom:0;}
 </style>
   <link rel="stylesheet" href="assets/platform-downloads.css" />
   <script src="analytics-config.js" defer></script>
@@ -99,33 +92,31 @@
   <section class="getting-started" aria-labelledby="getting-started-heading">
     <h2 id="getting-started-heading">How to Get Started with ThinkEat</h2>
     <p>Start with a few groceries and build your inventory as you go. You don't need to organize your entire kitchen at once.</p>
-    <ol class="steps">
-      <li><h3>Add your food</h3><p>Use camera-assisted entry or enter food manually. Start with a few items you want to use soon.</p></li>
-      <li><h3>Organize your inventory</h3><p>Record quantities, storage locations and expiration dates when known. Check your fridge, freezer and pantry inventory before shopping or planning meals.</p></li>
-      <li><h3>Decide what to cook</h3><p>Review food approaching its recorded expiration date and explore AI-assisted recipes using ingredients you already have.</p></li>
-      <li><h3>Track your food usage</h3><p>Update your inventory as you use food. Record what you consume, donate or discard, and review food-use patterns, spending and available environmental impact estimates.</p></li>
+    <ol class="app-features steps" role="list">
+      <li class="feature"><span class="feature-number" aria-hidden="true">01</span><h3>Add your food</h3><p>Add a few items using camera-assisted or manual entry.</p></li>
+      <li class="feature"><span class="feature-number" aria-hidden="true">02</span><h3>Organize your inventory</h3><p>Enter quantities, storage locations and expiration dates when known.</p></li>
+      <li class="feature"><span class="feature-number" aria-hidden="true">03</span><h3>Decide what to cook</h3><p>Check what needs to be used soon, then explore recipe ideas.</p></li>
+      <li class="feature"><span class="feature-number" aria-hidden="true">04</span><h3>Track your food usage</h3><p>Update your inventory as you consume, donate or discard food.</p></li>
     </ol>
   </section>
 
   <section aria-labelledby="how-heading">
-    <h2 id="how-heading">Organize your kitchen, save money and reduce food waste</h2>
-    <p>Know what food you have, what to use next, and what you can cook tonight. ThinkEat helps you turn everyday food management into practical habits.</p>
+    <h2 id="how-heading">What ThinkEat Can Do for You</h2>
+    <p>Make everyday food management work for your household, your budget and the environment.</p>
     <div class="app-features">
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-inventory.svg" width="360" height="360" alt="Illustration of a phone food inventory alongside an organized refrigerator, freezer and pantry" loading="lazy" decoding="async" /><span class="feature-number">01</span><h3>Fridge, Freezer &amp; Pantry Inventory</h3>
-        <p>Keep a digital inventory of your groceries, including food names and quantities. Camera-assisted entry can make adding food more convenient.</p>
-        <p>See what you already have before shopping. Supported household-sharing features let authorized members manage a common inventory.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/expiration-reminders.svg" width="360" height="360" alt="Illustration of a smartphone highlighting groceries to use soon with a calendar and clock" loading="lazy" decoding="async" /><span class="feature-number">02</span><h3>Food Expiration Tracking</h3>
-        <p>See which foods are approaching their recorded expiration dates and prioritize them when planning meals. Dates are an organizational aid, not a substitute for food-safety judgment.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/recipe-ideas.svg" width="360" height="360" alt="Illustration of recipe suggestions on a phone with ingredients, a cooking pan and a prepared meal" loading="lazy" decoding="async" /><span class="feature-number">03</span><h3>Recipes Using Ingredients You Already Have</h3>
-        <p>Wondering what to cook with what you have? Explore AI-assisted recipe ideas based on available ingredients, including leftovers, instead of starting with a new shopping list.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-outcomes.svg" width="360" height="360" alt="Illustration of a food-use dashboard for eaten, donated and discarded food" loading="lazy" decoding="async" /><span class="feature-number">04</span><h3>Track and Reduce Household Food Waste</h3>
-        <p>Record whether food was consumed, donated or discarded. Review your food-use patterns to identify opportunities to waste less.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-donation.svg" width="360" height="360" alt="Illustration of a person donating a box of groceries to help the community" loading="lazy" decoding="async" /><span class="feature-number">05</span><h3>Share Surplus Food with Your Community</h3>
-        <p>Have food you cannot use? Explore suitable donation options and, where available, nearby places that accept surplus food.</p>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-inventory.svg" width="360" height="360" alt="Illustration of a phone food inventory alongside an organized refrigerator, freezer and pantry" loading="lazy" decoding="async" /><h3>Fridge, Freezer &amp; Pantry Inventory</h3>
+        <p>Know what is already in your kitchen before you shop, and avoid unnecessary purchases. Shared food inventory features help authorized household members stay on the same page.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/expiration-reminders.svg" width="360" height="360" alt="Illustration of a smartphone highlighting groceries to use soon with a calendar and clock" loading="lazy" decoding="async" /><h3>Food Expiration Tracking</h3>
+        <p>Food expiration tracking helps you spot forgotten groceries and use them in time. Recorded dates are an organizational aid, not a substitute for food-safety judgment.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/recipe-ideas.svg" width="360" height="360" alt="Illustration of recipe suggestions on a phone with ingredients, a cooking pan and a prepared meal" loading="lazy" decoding="async" /><h3>Recipes Using Ingredients You Already Have</h3>
+        <p>Find inspiration for meals with the ingredients and leftovers you already have. AI-assisted recipe suggestions can help you make dinner without an unnecessary shopping trip.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-outcomes.svg" width="360" height="360" alt="Illustration of a food-use dashboard for eaten, donated and discarded food" loading="lazy" decoding="async" /><h3>Track and Reduce Household Food Waste</h3>
+        <p>Understand your food waste habits and identify opportunities to waste less through food-use tracking.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-donation.svg" width="360" height="360" alt="Illustration of a person donating a box of groceries to help the community" loading="lazy" decoding="async" /><h3>Share Surplus Food with Your Community</h3>
+        <p>Help edible surplus food reach others instead of going to waste. Explore suitable donation options, including nearby places where available.</p>
         <p>Always follow local donation rules and food-safety guidelines, and check that a receiving organization can accept the items you want to give.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/savings-environment.svg" width="360" height="360" alt="Illustration of a phone dashboard showing savings, grocery spending trends, and environmental impact symbols" loading="lazy" decoding="async" /><span class="feature-number">06</span><h3>Save Money on Groceries and Understand Your Impact</h3>
-        <p>Understand the money tied to food you use, share or discard. Identify ways to avoid unnecessary purchases and make the most of groceries you have already paid for.</p>
-        <p>Where available, estimated environmental impact indicators help you understand the resources associated with food waste. These are informational estimates, not independently verified savings or emissions measurements.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/savings-environment.svg" width="360" height="360" alt="Illustration of a phone dashboard showing savings, grocery spending trends, and environmental impact symbols" loading="lazy" decoding="async" /><h3>Save Money on Groceries and Understand Your Impact</h3>
+        <p>Make the most of the groceries you have paid for and understand the financial and environmental impact of your food-use habits. Available impact estimates are informational, not independently verified savings or emissions measurements.</p></article>
     </div>
   </section>
 

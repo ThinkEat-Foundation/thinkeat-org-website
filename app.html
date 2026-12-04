@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ThinkEat App | Food Inventory, Expiration Tracking &amp; Waste Reduction</title>
-  <meta name="description" content="Learn how the ThinkEat app helps households track groceries, review expiration dates, get recipe ideas, and make more of the food they already have." />
+  <title>ThinkEat | Free Food Inventory &amp; Food Waste Tracker App</title>
+  <meta name="description" content="Free ThinkEat app for iOS and Android. Track fridge and pantry inventory, monitor food expiration dates, find recipes using your ingredients, and reduce food waste." />
   <style>
     :root{--bg:#f8f7f1;--surface:#fff;--ink:#203128;--muted:#66736c;--green:#2f7650;--green-dark:#1f5538;--green-soft:#e6f2e9;--line:#dfe6df;--shadow:0 18px 50px rgba(36,70,49,.08);--max:1020px}
     *{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 7%,rgba(77,148,97,.12),transparent 26%),radial-gradient(circle at 92% 15%,rgba(220,165,74,.1),transparent 24%),var(--bg)}
@@ -33,6 +33,21 @@
   .app-final .fine-print {color:#526057;font-size:.88rem;margin-top:18px;}
   @media(max-width:650px){.app-features{grid-template-columns:1fr;}.app-page{padding-top:8px;}.app-hero{padding:20px 0;}.app-final{padding:22px;}}
 
+  /* App-page-only refinements; keep the shared download styles unchanged. */
+  .app-hero h1 {font-size:clamp(2.15rem,5.2vw,3.8rem);max-width:18ch;}
+  .app-tagline {font-size:clamp(1.12rem,2.5vw,1.35rem);font-weight:750;color:var(--green-dark);margin:0 0 12px;}
+  .app-hero .lede {margin-bottom:18px;}
+  .app-trust {font-size:.9rem;color:var(--muted);}
+  .feature-illustration {max-height:190px;}
+  @media(max-width:620px){
+    .app-hero .platform-downloads {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;}
+    .app-hero .platform-card {padding:12px 8px;gap:8px;border-radius:14px;}
+    .app-hero .platform-card__heading {font-size:1rem;}
+    .app-hero .platform-card__status {font-size:.73rem;padding:3px 6px;}
+    .app-hero .platform-card__button {font-size:.86rem;min-height:48px;padding:8px;}
+    .app-hero .platform-card__qr-link,.app-hero .platform-card__description {display:none;}
+  }
+  @media(max-width:340px){.app-hero .platform-downloads{grid-template-columns:1fr;}}
 </style>
   <link rel="stylesheet" href="assets/platform-downloads.css" />
   <script src="analytics-config.js" defer></script>
@@ -45,14 +60,15 @@
   </nav></header>
   <main class="wrap app-page">
   <div class="app-hero">
-    <span class="eyebrow">Meet the ThinkEat app</span>
-    <h1>Make the most of the food you already have.</h1>
-    <p class="lede">A practical mobile app for organizing groceries, noticing what needs attention, finding meal ideas, and making more mindful choices about food.</p>
+    <span class="eyebrow">Free app from ThinkEat Foundation</span>
+    <h1>Free Food Inventory &amp; Food Waste Tracker App</h1>
+    <p class="app-tagline">Save money. Waste less. Eat smarter.</p>
+    <p class="lede">Track your fridge, freezer and pantry, see which foods are approaching their expiration dates, and discover recipes using ingredients you already have. Make the most of your groceries and reduce household food waste.</p>
     <div id="download-options" class="platform-downloads" aria-label="ThinkEat app download options">
       <div class="platform-card platform-card--ios">
         <h3 class="platform-card__heading">iPhone / iOS</h3>
-        <span class="platform-card__status">Available on the App Store</span>
-        <a class="platform-card__button" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank">Download for iOS</a>
+        <span class="platform-card__status">Free on the App Store</span>
+        <a class="platform-card__button" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank">Download free for iOS</a>
         <a class="platform-card__qr-link" href="https://apps.apple.com/us/app/thinkeat/id6796200052" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for iPhone in the Apple App Store">
           <img class="platform-card__qr" src="assets/thinkeat-ios-app-store-qr.svg" width="176" height="176" loading="lazy" alt="iOS QR code linking directly to ThinkEat on the Apple App Store">
         </a>
@@ -60,36 +76,36 @@
       </div>
       <div id="android" class="platform-card platform-card--android">
         <h3 class="platform-card__heading">Android</h3>
-        <span class="platform-card__status">Available on Google Play</span>
-        <a class="platform-card__button" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">Download for Android</a>
+        <span class="platform-card__status">Free on Google Play</span>
+        <a class="platform-card__button" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">Download free for Android</a>
         <a class="platform-card__qr-link" href="https://play.google.com/store/apps/details?id=com.thinkeat.ai&amp;hl=en_US" rel="noopener noreferrer" target="_blank" aria-label="Open ThinkEat for Android on Google Play">
           <img class="platform-card__qr" src="assets/thinkeat-android-google-play-qr.svg" width="176" height="176" loading="lazy" alt="Android QR code linking directly to ThinkEat on Google Play">
         </a>
         <p class="platform-card__description">Scan with your Android camera to open the Google Play listing.</p>
       </div>
     </div>
-    <p><a href="about.html">Learn about our mission</a></p>
+    <p class="app-trust">Available on iOS and Android. Developed by a nonprofit organization. <a href="about.html">Learn about our mission.</a></p>
   </div>
 
   <section aria-labelledby="how-heading">
-    <h2 id="how-heading">How ThinkEat helps your household</h2>
-    <p>Many households buy groceries with good intentions, only to discover forgotten ingredients in the refrigerator or food past its recorded expiration date. ThinkEat, developed by ThinkEat Foundation, helps address this everyday challenge by making it easier to understand what food is available and what needs attention. Our goal is to help households use more of the food they purchase, waste less, and build sustainable habits.</p>
+    <h2 id="how-heading">Organize your kitchen, save money and reduce food waste</h2>
+    <p>Know what food you have, what to use next, and what you can cook tonight. ThinkEat helps you turn everyday food management into practical habits.</p>
     <div class="app-features">
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-inventory.svg" width="360" height="360" alt="Illustration of a phone food inventory alongside an organized refrigerator, freezer and pantry" loading="lazy" decoding="async" /><span class="feature-number">01</span><h3>Keep your food organized</h3>
-        <p>Maintain a digital inventory of groceries across the refrigerator, freezer, and pantry. Record food names, quantities, and other useful details, with supported camera-assisted features that can make food entry more convenient.</p>
-        <p>Bringing food information together can help you avoid losing track of ingredients or buying groceries you already have. Supported household-sharing features also make it easier for authorized members to collaborate on a common inventory.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/expiration-reminders.svg" width="360" height="360" alt="Illustration of a smartphone highlighting groceries to use soon with a calendar and clock" loading="lazy" decoding="async" /><span class="feature-number">02</span><h3>Notice what needs attention</h3>
-        <p>Review food approaching its recorded expiration date and decide what to use next. Instead of searching through shelves and containers, you can prioritize relevant ingredients when planning meals. Dates are an organizational aid, not a substitute for food-safety judgment.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/recipe-ideas.svg" width="360" height="360" alt="Illustration of recipe suggestions on a phone with ingredients, a cooking pan and a prepared meal" loading="lazy" decoding="async" /><span class="feature-number">03</span><h3>Get ideas for meals</h3>
-        <p>Not sure what to make with the food already in your kitchen? AI-assisted recipe suggestions help you explore ways to use available ingredients. Rather than starting every meal with a new shopping list, consider what is already on hand and make more intentional choices.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-outcomes.svg" width="360" height="360" alt="Illustration of a food-use dashboard for eaten, donated and discarded food" loading="lazy" decoding="async" /><span class="feature-number">04</span><h3>Learn from food-use outcomes</h3>
-        <p>Food management does not end when something leaves the refrigerator. Record whether food was consumed, donated, or discarded. Reviewing these outcomes over time can help households recognize recurring habits and identify opportunities for improvement.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/food-donation.svg" width="360" height="360" alt="Illustration of a person donating a box of groceries to help the community" loading="lazy" decoding="async" /><span class="feature-number">05</span><h3>Share surplus food to help your community</h3>
-        <p>Food that your household cannot use may still be valuable to someone else. ThinkEat helps you consider suitable donation options and, where available, explore nearby places that accept surplus food. Sharing eligible food can support neighbors and local organizations while keeping edible groceries from going to waste.</p>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-inventory.svg" width="360" height="360" alt="Illustration of a phone food inventory alongside an organized refrigerator, freezer and pantry" loading="lazy" decoding="async" /><span class="feature-number">01</span><h3>Fridge, Freezer &amp; Pantry Inventory</h3>
+        <p>Keep a digital inventory of your groceries, including food names and quantities. Camera-assisted entry can make adding food more convenient.</p>
+        <p>See what you already have before shopping. Supported household-sharing features let authorized members manage a common inventory.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/expiration-reminders.svg" width="360" height="360" alt="Illustration of a smartphone highlighting groceries to use soon with a calendar and clock" loading="lazy" decoding="async" /><span class="feature-number">02</span><h3>Food Expiration Tracking</h3>
+        <p>See which foods are approaching their recorded expiration dates and prioritize them when planning meals. Dates are an organizational aid, not a substitute for food-safety judgment.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/recipe-ideas.svg" width="360" height="360" alt="Illustration of recipe suggestions on a phone with ingredients, a cooking pan and a prepared meal" loading="lazy" decoding="async" /><span class="feature-number">03</span><h3>Recipes Using Ingredients You Already Have</h3>
+        <p>Wondering what to cook with what you have? Explore AI-assisted recipe ideas based on available ingredients, including leftovers, instead of starting with a new shopping list.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-outcomes.svg" width="360" height="360" alt="Illustration of a food-use dashboard for eaten, donated and discarded food" loading="lazy" decoding="async" /><span class="feature-number">04</span><h3>Track and Reduce Household Food Waste</h3>
+        <p>Record whether food was consumed, donated or discarded. Review your food-use patterns to identify opportunities to waste less.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/food-donation.svg" width="360" height="360" alt="Illustration of a person donating a box of groceries to help the community" loading="lazy" decoding="async" /><span class="feature-number">05</span><h3>Share Surplus Food with Your Community</h3>
+        <p>Have food you cannot use? Explore suitable donation options and, where available, nearby places that accept surplus food.</p>
         <p>Always follow local donation rules and food-safety guidelines, and check that a receiving organization can accept the items you want to give.</p></article>
-      <article class="feature"><img class="feature-illustration" src="assets/features/savings-environment.svg" width="360" height="360" alt="Illustration of a phone dashboard showing savings, grocery spending trends, and environmental impact symbols" loading="lazy" decoding="async" /><span class="feature-number">06</span><h3>Understand your savings and environmental impact</h3>
-        <p>Keep track of food-use and spending information to better understand the money tied to groceries that are consumed, shared, or discarded. Seeing those patterns can reveal opportunities to reduce unnecessary purchases and avoid wasting food you have already paid for.</p>
-        <p>ThinkEat also helps connect everyday food habits with their broader environmental impact. Where available, estimated impact indicators can help you reflect on the resources associated with food waste. Such estimates are informational, not independently verified measurements of savings or emissions.</p></article>
+      <article class="feature"><img class="feature-illustration" src="assets/features/savings-environment.svg" width="360" height="360" alt="Illustration of a phone dashboard showing savings, grocery spending trends, and environmental impact symbols" loading="lazy" decoding="async" /><span class="feature-number">06</span><h3>Save Money on Groceries and Understand Your Impact</h3>
+        <p>Understand the money tied to food you use, share or discard. Identify ways to avoid unnecessary purchases and make the most of groceries you have already paid for.</p>
+        <p>Where available, estimated environmental impact indicators help you understand the resources associated with food waste. These are informational estimates, not independently verified savings or emissions measurements.</p></article>
     </div>
   </section>
 
@@ -106,9 +122,9 @@
   </section>
 
   <section class="app-final" aria-labelledby="start-heading">
-    <h2 id="start-heading">Start with what is in your kitchen</h2>
-    <p>Organize your groceries, pay attention to what should be used soon, and find practical ways to make the most of what you already have.</p>
-    <a class="app-button" href="#download-options">See iOS and Android download options</a>
+    <h2 id="start-heading">Download ThinkEat for Free</h2>
+    <p>Start organizing your groceries, finding recipe ideas and making more of the food you already have.</p>
+    <a class="app-button" href="#download-options">Get the free app for iOS or Android</a>
     <p class="fine-print">ThinkEat does not replace professional food-safety advice.</p>
   </section>
 </main>

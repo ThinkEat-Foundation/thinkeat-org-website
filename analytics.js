@@ -8,11 +8,19 @@
     return;
   }
 
+  var adsId = String(settings.adsConversionId || "").trim();
+  var adsLabels = settings.adsConversionLabels || {};
+  var adsEnabled = settings.adsEnabled === true && /^AW-\d+$/.test(adsId) &&
+    /^[A-Za-z0-9_-]+$/.test(String(adsLabels.ios || "")) &&
+    /^[A-Za-z0-9_-]+$/.test(String(adsLabels.android || "")) &&
+    adsLabels.ios !== adsLabels.android;
+
   var consentKey = "thinkeat.website.consent.v2";
   var legacyKey = "thinkeat.analytics.consent.v1";
   var privacySignal = navigator.globalPrivacyControl === true;
   var effectiveChoice = null;
   var analyticsStarted = false;
+  var adsConfigured = false;
   var preferencesPanel = null;
 
   function readChoice() {
@@ -64,14 +72,32 @@
   }
   window.gtag("set", "ads_data_redaction", true);
 
+  // Keep regional consent defaults; do not send native Ads events after
+  // an explicit analytics-only choice, decline, or GPC.
+  function mayMeasureAds() {
+    return adsEnabled && !privacySignal &&
+      (effectiveChoice === null || effectiveChoice === "all");
+  }
+
+  function configureAds() {
+    if (adsConfigured || !mayMeasureAds()) return;
+    adsConfigured = true;
+    window.gtag("config", adsId);
+  }
+
   function startAnalytics() {
-    if (analyticsStarted) return;
+    if (analyticsStarted) {
+      // An analytics-only visitor may subsequently accept advertising.
+      configureAds();
+      return;
+    }
     analyticsStarted = true;
     window.gtag("js", new Date());
     window.gtag("config", measurementId, {
       send_page_view: true,
       allow_google_signals: false
     });
+    configureAds();
 
     var tag = document.createElement("script");
     tag.async = true;
@@ -197,7 +223,7 @@
       var copy = event.target && event.target.closest
         ? event.target.closest("#zelle-copy")
         : null;
-      if (copy) window.gtag("event", "donation_zelle_copy_click", { transport_type: "beacon" });
+      if (copy) window.gtag("event", "donation_zelle_copy_click", { send_to: measurementId, transport_type: "beacon" });
       return;
     }
 
@@ -209,11 +235,11 @@
     }
     // Donation engagement only: never transmit donor or payment details.
     if (destination.origin === window.location.origin && /\/donate\.html$/.test(destination.pathname)) {
-      window.gtag("event", "donate_link_click", { transport_type: "beacon" });
+      window.gtag("event", "donate_link_click", { send_to: measurementId, transport_type: "beacon" });
       return;
     }
     if (anchor.id === "venmo-link") {
-      window.gtag("event", "donation_venmo_click", { transport_type: "beacon" });
+      window.gtag("event", "donation_venmo_click", { send_to: measurementId, transport_type: "beacon" });
       return;
     }
     var eventName = null;
@@ -228,9 +254,17 @@
     if (!eventName) return;
 
     window.gtag("event", eventName, {
+      send_to: measurementId,
       link_url: destination.href,
       transport_type: "beacon"
     });
+
+    // Existing store links open in a new tab. Do not intercept navigation.
+    // This is a click, not an installation or a camera-based QR scan.
+    if (adsConfigured && mayMeasureAds()) {
+      var label = eventName === "ios_app_store_click" ? adsLabels.ios : adsLabels.android;
+      window.gtag("event", "conversion", { send_to: adsId + "/" + label });
+    }
   }, true);
 
   if (document.readyState === "loading") {

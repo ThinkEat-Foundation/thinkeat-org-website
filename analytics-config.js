@@ -1,9 +1,13 @@
-/* ThinkEat website analytics configuration.
- * Activation is intentionally deferred until a GA4 measurement ID and
- * applicable privacy/consent requirements have been confirmed.
- * Do not paste credentials or private API keys here.
+/* Public measurement identifiers only; never put credentials here.
+ * The existing analytics.js consent manager controls both destinations.
  */
 window.THINKEAT_ANALYTICS = {
   measurementId: "G-87F9GWFM7L",
-  enabled: true
+  enabled: true,
+  adsEnabled: true,
+  adsConversionId: "AW-18586338069",
+  adsConversionLabels: {
+    ios: "Z-BrCNODocsdEJWG1J5F",
+    android: "6XfiCNaDocsdEJWG1J5F"
+  }
 };

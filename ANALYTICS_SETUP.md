@@ -1,54 +1,43 @@
-# ThinkEat.org — Google Analytics 4 setup
+# ThinkEat.org — website analytics and Google Ads measurement
 
-## Web data stream
+## Architecture
 
-- Measurement ID: `G-87F9GWFM7L`
-- Stream: ThinkEat.org website (Web only)
-- Google tag: installed via the existing `analytics.js` integration (do **not** paste a second tag snippet).
-- Configuration: `analytics-config.js` has `enabled: true`.
+- GA4 web ID: `G-87F9GWFM7L`; Google Ads destination: `AW-18586338069`.
+- Shared first-party integration: `analytics-config.js` and `analytics.js`.
+- One Google tag library is loaded using the existing GA4 ID; Ads is configured separately with `gtag("config", ...)`. Do not paste a second bootstrap snippet or publish GTM for the same events.
+- Confirm the native Ads conversion labels in `analytics-config.js` against the existing Google Ads actions before release.
+- GA4 custom events are routed explicitly to GA4; native Ads events use platform-specific conversion labels.
 
-## Privacy: opt-in before collection
+## Consent
 
-The website uses a small, first-party **basic consent** implementation:
-
-1. Before a visitor explicitly allows analytics, Google Analytics/Google Tag Manager scripts are **not loaded** and no website analytics hits are sent to Google.
-2. The site shows an optional analytics banner with **Decline** and **Allow analytics** and a Privacy Policy link.
-3. The choice is stored as `thinkeat.analytics.consent.v1` in the browser's localStorage, when available.
-4. A persistent **Analytics preferences** button in the footer lets visitors review or change their choice.
-5. If permission is withdrawn, the code switches analytics consent to denied, attempts to clear GA cookies, and reloads the page to stop the loaded tag.
-6. Advertising storage, ad user data, and ad personalization remain denied; this installation measures aggregate website activity and outbound App Store interest only.
-
-This is a minimal first-party implementation; confirm its legal adequacy for the jurisdictions where the website is marketed. If a full Consent Management Platform is required, replace this implementation rather than layering another consent banner on top.
+The existing consent flow is preserved: denied global defaults, granted US regional defaults for undecided visitors without GPC, saved preferences and Google consent mode. Undecided non-US visitors may send limited cookieless signals under denied consent. Explicit decline blocks the tag. Analytics-only, legacy analytics consent and Global Privacy Control do not configure the new Ads destination or send native events. Accepting all can configure Ads when analytics is already running. Withdrawal updates consent, attempts cookie cleanup and reloads the page. The footer Privacy preferences control remains unchanged.
 
 ## Events
 
-- `page_view`: automatically collected when analytics is permitted.
-- `ios_app_store_click`: sent when a visitor *clicks* a website link to `https://apps.apple.com/us/app/thinkeat/id6796200052`, including the iOS download button and web-clickable QR image.
-- `android_play_store_click`: sent when a visitor *clicks* a website link to `https://play.google.com/store/apps/details?id=com.thinkeat.ai&hl=en_US`, including the Android download button and web-clickable QR image.
-- GA4 Enhanced Measurement may also produce the generic outbound `click` event. **Do not create a second rule that produces either custom store-click event from that generic event**.
-- Scanning a QR with a separate phone camera goes directly to the relevant app store and is *not* captured by the website click listener.
-- A click is *not* a verified installation.
+- GA4 `page_view`: automatic as before.
+- GA4 `ios_app_store_click` and `android_play_store_click`: unchanged names and link URL parameter; explicitly routed to GA4.
+- Native Ads `conversion`: one matching label event per qualifying store link click when enabled and permitted by the consent flow.
+- Donation engagement remains GA4-only; never send payment or donor data.
+- Clicking a web-linked QR image is measured like any other store link; a separate phone's camera scan is not tracked. Clicks are not installs.
+- Do not recreate custom click events from GA4 Enhanced Measurement or a GTM container.
 
-## Manual steps in Google Analytics
+## Before release
 
-1. In GA4 Admin, open the ThinkEat Website Web stream and verify the measurement ID is `G-87F9GWFM7L`.
-2. Enable Enhanced Measurement if desired. The custom iOS and Android click events are sent by website code regardless.
-3. Visit the site with a fresh browser profile and verify there is no request to `googletagmanager.com` or `google-analytics.com` before choosing a consent option.
-4. Choose **Decline**, reload, and verify the tag does not load.
-5. Choose **Analytics preferences → Allow analytics**; verify a `page_view` appears in GA4 **Realtime**.
-6. Use **DebugView** (or browser debug mode) to verify **one `ios_app_store_click`** per iOS App Store button/QR click and **one `android_play_store_click`** per Android Google Play button/QR click. Scan-based opens aren't tracked.
-7. Go to **Admin → Data display → Events**, find `ios_app_store_click` and `android_play_store_click`, and designate the relevant events as **Key Events**. This is an account-level action that website code cannot perform.
-8. Check `Analytics preferences → Decline` after opting in; verify collection stops and previously set analytics cookies are cleared when possible.
-9. Link GA4 to the ThinkEat Google Ads / Ad Grants account when ready; evaluate qualifying, meaningful conversion goals before making any event a *primary* Ads conversion.
+1. Run `node --test tests/*.test.cjs`.
+2. Confirm the Ads ID and labels in the existing native actions in Goals > Conversions > Summary; keep them Secondary until verified.
+3. Verify every HTML page includes both shared scripts in order, with defer, and no second tag loader.
+4. Check HTTP redirects from apex and www, including preservation of a dummy `gclid` query parameter. Do not create fake ad clicks or fabricated conversions.
+5. Check privacy policy and consent behavior; use a test browser that has accepted advertising for positive tag tests.
 
-## Deployment checks
+## After deployment
 
-- Each HTML page includes `analytics-config.js` **before** `analytics.js`, both marked `defer`.
-- The privacy page explains opt-in and the footer preference control.
-- The consent stylesheet loads only when the GA4 feature is enabled.
-- **Never** paste the Google-provided tag snippet directly into the HTML alongside this integration.
-- Do not send personal information such as phone numbers, email addresses, or inventory data as GA4 event parameters.
+1. Use Google Ads' conversion troubleshooting / Tag Assistant workflow. Confirm the Ads destination is detected and ordinary page loads do not fire native conversions.
+2. Click each download button in mobile view; verify only its matching native conversion and label, normal navigation, and its corresponding GA4 event in Realtime or DebugView. Check unrelated/donation clicks do not send native conversions.
+3. Test decline, analytics-only and GPC cases.
+4. Verify both native actions in Google Ads; tag verification is not an attributed conversion.
+5. Once verified, switch native actions to Primary and GA4 imports to Secondary under the existing outbound-click goal. Check campaign goal inclusion to avoid duplicate bidding signals.
+6. Check campaign warning, ask Ad Grants support to recheck the reported compliance restriction, and compare impressions/clicks with baseline. Verification does not guarantee the restriction or rank problem will clear.
 
 ## Rollback
 
-Set `enabled: false` in `analytics-config.js` to prevent the consent manager and all GA4 analytics requests from loading, regardless of the visitor's previous consent choice.
+Set `adsEnabled: false` to disable native Ads while retaining GA4. Set `enabled: false` to stop the shared integration. If native actions have become Primary, coordinate a conversion goal rollback in Ads separately.

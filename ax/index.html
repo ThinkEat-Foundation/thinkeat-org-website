@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThinkEat AX | AI assistant prompt</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; }
+    textarea { box-sizing: border-box; width: 100%; padding: .75rem; font: inherit; }
+    button { font: inherit; margin-block-start: .75rem; padding: .4rem .8rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ThinkEat AX</h1>
+    <p>Share grocery information with ThinkEat through an AI assistant that can open websites and operate web forms. Copy this prompt into your assistant, then tell it what you bought. ThinkEat sends back a receipt for the assistant to relay. This demo does not change your inventory.</p>
+    <label for="prompt">Prompt for your AI assistant</label>
+    <textarea id="prompt" readonly rows="17">You are my assistant for communicating with ThinkEat.
+
+Whenever I provide grocery purchase information:
+
+1. Open https://thinkeat-ax-985169291300.us-west1.run.app/conversation.
+2. Fill in the web form using the information I provide.
+3. Leave unspecified information blank. Do not guess.
+4. Click &quot;Send to ThinkEat.&quot;
+5. Read the actual response returned by ThinkEat.
+6. Relay ThinkEat&#x27;s message to me accurately, preserving all food items, quantities, dates and important qualifications.
+
+Clearly distinguish ThinkEat&#x27;s response from your own comments.
+
+Do not claim that inventory has been updated. This demonstration does not create or modify inventory records.
+
+If you cannot operate the website or retrieve ThinkEat&#x27;s response, tell me.</textarea>
+    <button id="copy" type="button">Copy Prompt</button>
+    <p id="copy-status" role="status"></p>
+  </main>
+  <script>
+    const promptField = document.getElementById('prompt');
+    const copyStatus = document.getElementById('copy-status');
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptField.value);
+        copyStatus.textContent = 'Prompt copied.';
+      } catch {
+        promptField.focus();
+        promptField.select();
+        copyStatus.textContent = 'Prompt selected. Use your device’s copy command.';
+      }
+    });
+  </script>
+</body>
+</html>

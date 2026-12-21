@@ -57,11 +57,11 @@
         Connect with your Meta Account and open Chat.
         <a href="https://www.meta.com/help/superintelligence/1331373868832401/">Get setup help from Meta</a>.</p>
 
-      <h3>Step 2 — Say or paste the following instruction:</h3>
+      <h3>Step 2 — Say or paste this message in Muse.</h3>
       <blockquote id="prompt">Please help me manage my food inventory using ThinkEat. Follow the instructions at https://thinkeat-agent-wlohlhx6ia-uw.a.run.app/ and remember this website for future ThinkEat requests.</blockquote>
-      <button type="button" hidden>Copy prompt</button>
+      <button type="button" hidden>Copy message</button>
       <span role="status"></span>
-      <noscript>Select the prompt and copy it manually.</noscript>
+      <noscript>Select the message and copy it manually.</noscript>
 
       <h3>Step 3 — Verify your ThinkEat account.</h3>
       <p>When the connection is available, Muse will guide you through verification.
@@ -70,7 +70,7 @@
 
     <section>
       <h2>Everyday use</h2>
-      <p>Once you’re set up, open your AI assistant in voice mode and just talk. Ask what’s in your fridge, add groceries as you unpack, or tell it what you used. If it doesn’t remember ThinkEat in a new chat, repeat the starter prompt.</p>
+      <p>Once you’re set up, open your AI assistant in voice mode and just talk. Ask what’s in your fridge, add groceries as you unpack, or tell it what you used. If it doesn’t remember ThinkEat in a new chat, send the setup message again.</p>
       <ul>
         <li>“I bought six eggs and three apples today.”</li>
         <li>“Add the groceries on this receipt to ThinkEat.”
@@ -97,7 +97,7 @@
     copyButton.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(promptText.textContent);
-        feedback.textContent = 'Prompt copied.';
+        feedback.textContent = 'Message copied.';
       } catch {
         const selection = window.getSelection();
         selection.selectAllChildren(promptText);

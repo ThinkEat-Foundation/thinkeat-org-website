@@ -1,20 +1,16 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
 const route = '/agent/conversational-ui/';
 const guide = read(route + 'index.html');
 
-test('homepage and legacy guide forward to the canonical guide', () => {
-  const legacy = read('ai/index.html');
-  for (const page of [legacy, guide]) {
-    assert.ok(page.includes(`rel="canonical" href="https://www.thinkeat.org${route}"`));
-  }
+test('homepage points to the canonical guide and the old AI page is absent', () => {
+  assert.ok(guide.includes(`rel="canonical" href="https://www.thinkeat.org${route}"`));
   assert.ok(read('index.html').includes(`href="${route}"`));
-  assert.ok(legacy.includes(`http-equiv="refresh" content="0; url=${route}"`));
-  assert.ok(legacy.includes(`<a href="${route}">`));
+  assert.equal(existsSync(join(__dirname, '..', 'ai', 'index.html')), false);
 });
 
 test('the Muse prompt keeps the agent endpoint separate from the guide', () => {

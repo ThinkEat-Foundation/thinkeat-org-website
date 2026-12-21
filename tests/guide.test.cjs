@@ -19,7 +19,12 @@ test('the Muse prompt keeps the agent endpoint separate from the guide', () => {
 });
 
 test('the app page links to the voice-first guide', () => {
-  assert.ok(read('app.html').includes(`href="${route}">New: Talk to ThinkEat</a>`));
+  const app = read('app.html');
+  assert.ok(app.includes(`href="${route}">See how to set up voice access</a>`));
+  assert.equal(app.split(`href="${route}"`).length, 2);
+  const promo = app.indexOf('class="voice-promo"');
+  assert.ok(promo > app.indexOf('id="download-options"'));
+  assert.match(app.slice(promo), /Download the app above and create a ThinkEat account first/);
   assert.ok(guide.includes('<h1>Use ThinkEat with Your Voice</h1>'));
   assert.ok(guide.includes('This guide uses Muse as an example.'));
   assert.ok(guide.includes('You can use ThinkEat with the free version of Muse.'));

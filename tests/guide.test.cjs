@@ -17,3 +17,11 @@ test('the Muse prompt keeps the agent endpoint separate from the guide', () => {
   const prompt = guide.match(/<blockquote id="prompt">([^<]+)<\/blockquote>/);
   assert.equal(prompt?.[1], 'Please help me manage my food inventory using ThinkEat. Follow the instructions at https://thinkeat-agent-wlohlhx6ia-uw.a.run.app/ and remember this website for future ThinkEat requests.');
 });
+
+test('the app page links to the voice-first guide', () => {
+  assert.ok(read('app.html').includes(`href="${route}">Use ThinkEat with your voice</a>`));
+  assert.ok(guide.includes('<h1>Use ThinkEat with Your Voice</h1>'));
+  assert.ok(guide.includes('This guide uses Muse as an example.'));
+  assert.ok(guide.includes('You can use ThinkEat with the free version of Muse.'));
+  assert.ok(guide.includes('open your AI assistant in voice mode'));
+});

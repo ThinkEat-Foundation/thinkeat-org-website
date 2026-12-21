@@ -42,6 +42,13 @@
   .app-hero .hero-points li::before {content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green);}
   @media(max-width:540px){.app-hero .hero-points{gap:8px 12px;font-size:.94rem;}.app-hero .hero-points li{padding-left:13px;}.app-hero .hero-points li::before{width:6px;height:6px;}}
   @media(max-width:320px){.app-hero .hero-points{grid-template-columns:1fr;}}
+  .voice-promo { display:grid; grid-template-columns:minmax(0,1fr) minmax(125px,235px); align-items:center; gap:20px; margin:24px 0 28px; padding:clamp(20px,4vw,36px); background:linear-gradient(125deg,#eff8ed,#dbefdf); border:1px solid #c4dec9; border-radius:24px; }
+  .voice-promo__badge { display:inline-block; color:#254530; background:#ffe2a3; font-size:.9rem; font-weight:800; padding:4px 12px; border-radius:999px; }
+  .voice-promo h3 { color:var(--ink); font-size:clamp(1.65rem,4.1vw,2.35rem); line-height:1.12; margin:9px 0 11px; }
+  .voice-promo p { color:#344d3d; margin:0 0 10px; }
+  .voice-promo .app-button { margin-top:5px; }
+  .voice-promo__art { width:100%; height:auto; display:block; }
+  @media (max-width:560px) { .voice-promo { grid-template-columns:minmax(0,1fr); gap:10px; } .voice-promo__art { grid-row:1; width:min(132px,48%); justify-self:start; } }
   .app-trust {font-size:.9rem;color:var(--muted);}
   .feature-illustration {max-height:190px;}
   /* Keep app downloads and onboarding together; shared homepage styles remain unchanged. */
@@ -105,7 +112,6 @@
       <li>Find recipes using ingredients you have</li>
       <li>Discover food donation options</li>
     </ul>
-    <p><a class="app-button secondary" href="/agent/conversational-ui/">New: Talk to ThinkEat</a></p>
   </div>
 
   <section class="getting-started" aria-labelledby="getting-started-heading">
@@ -127,6 +133,23 @@
       </div>
     </div>
     <p class="app-trust">Available on iOS and Android. Developed by a nonprofit organization. <a href="about.html">Learn about our mission.</a></p>
+    <aside class="voice-promo" aria-labelledby="voice-promo-heading">
+      <div class="voice-promo__copy">
+        <span class="voice-promo__badge">New</span>
+        <h3 id="voice-promo-heading">Talk to ThinkEat with your voice</h3>
+        <p>Ask what’s in your fridge or add groceries by talking to a compatible AI assistant.</p>
+        <p><strong>New to ThinkEat?</strong> Download the app above and create a ThinkEat account first.</p>
+        <a class="app-button" href="/agent/conversational-ui/">See how to set up voice access</a>
+      </div>
+      <svg class="voice-promo__art" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+        <circle cx="119" cy="83" r="70" fill="#b7dfbe"/>
+        <path d="M32 36l13 3m-6-16 2 18m169 80 15 3m-5-12-1 20" stroke="#397452" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M39 43c0-8 7-15 15-15h113c9 0 16 7 16 15v48c0 9-7 16-16 16h-51l-32 25 6-25H54c-8 0-15-7-15-16z" fill="#fefbf2" stroke="#234e39" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M59 68h12m7-10v20m12-31v42m13-34v26m13-20v14m13-29v44m13-32v20m10-10h11" fill="none" stroke="#2f7650" stroke-width="5" stroke-linecap="round"/>
+        <path d="M191 102c-6 1-10 3-15 7-10-8-27-8-32 6-5 13 4 35 16 42 6 4 12 3 17 0 5 3 12 4 18-1 11-9 19-32 11-44-3-6-9-10-15-10z" fill="#ffbd70" stroke="#234e39" stroke-width="4"/>
+        <path d="M178 108c-2-9 0-17 6-23m4 8c5-8 12-11 21-8-4 9-11 12-21 8z" fill="#7bb879" stroke="#234e39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </aside>
     <ol class="app-features steps" role="list">
       <li class="feature"><div class="step-visual" aria-hidden="true"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="4"/></svg></span><span class="feature-number">01</span></div><h3>Add your food</h3><p>Use your camera to add a few food items at a time and build your inventory as you go.</p></li>
       <li class="feature"><div class="step-visual" aria-hidden="true"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M9 6v1M9 14v3M8 22v1M16 22v1"/></svg></span><span class="feature-number">02</span></div><h3>Let AI fill in the details</h3><p>AI suggests quantities, prices, storage locations and expiration dates automatically. Make corrections only if needed.</p></li>
